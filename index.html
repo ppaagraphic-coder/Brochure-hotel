@@ -17,6 +17,12 @@ button{padding:8px 16px}#stage{cursor:pointer}
 .f{position:absolute;inset:0;background-size:300% 100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 0 1px #0008}
 .b{transform:rotateY(180deg)}
 #flat img{width:100%;display:block;margin:6px 0 16px}
+html,body{height:100%;overflow:hidden}
+main{max-width:none;height:100%;padding:0;display:flex;flex-direction:column}
+h1,h2,label,#msg,#flat{display:none}
+#stage{order:1;flex:1;min-height:0;margin:0;padding:0;display:flex;align-items:center;overflow:hidden}
+#book{flex:none;margin:0 auto}
+main>div:not([id]){order:2;padding:8px}
 </style></head><body><main>
 <h1 style="font-size:20px;margin:0">พรีวิวพับโบรชัวร์</h1>
 <label>อัปโหลด PDF 2 หน้า หรือรูป 2 รูป (ด้านนอก แล้วด้านใน) <input type="file" id="file" accept="application/pdf,image/*" multiple></label>
@@ -53,7 +59,8 @@ function fold(){
  panels[1].p.style.cssText=`transform-origin:left;left:100%;width:100%;transform:translateZ(1px) rotateY(${-right}deg)`;
  panels[2].p.style.cssText=`transform-origin:right;left:-100%;width:100%;transform:translateZ(2px) rotateY(${left}deg)`;
  $('book').style.transform=`translateX(${x}%) rotateY(${back*180}deg)`;
- $('book').style.width=33.333*[1.5,1.4,1,1.5][n]+'%';
+ const st=$('stage');
+ $('book').style.width=Math.min(st.clientWidth*.98/[1,2,3,1][n],st.clientHeight*.98*99/210)+'px';
  $('step').textContent=`${n+1}/${STEPS.length} ${name}`;
 }
 const go=d=>{n=(n+d+STEPS.length)%STEPS.length;fold()};
@@ -81,5 +88,5 @@ $('file').onchange=async e=>{
   src=out;paint();$('msg').textContent='';
  }catch(x){$('msg').textContent='เปิดไม่ได้ ใช้ PDF ที่มี 2 หน้า หรือเลือกรูปพร้อมกัน 2 รูป'}
 };
-paint();fold();
+paint();fold();addEventListener('resize',fold);
 </script></body></html>
